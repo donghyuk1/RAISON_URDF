@@ -35,11 +35,11 @@ for name, j in joints.items():
     movable += 1
     assert j.get('type') == 'revolute'
     kind = 'abad' if 'abad' in name else name.rsplit('_', 1)[1]
-    ranges = ({'CMC': (-10, 90), 'MCP': (-20, 60), 'IP': (-20, 90)}
+    ranges = ({'CMC': (-10, 120), 'MCP': (-100, 90), 'IP': (-130, 100)}
               if 'thumb' in name else
-              {'abad': (-20, 20), 'MCP': (-10, 90), 'PIP': (0, 110), 'DIP': (0, 80)})
+              {'abad': (-16, 20), 'MCP': (-10, 90), 'PIP': (0, 110), 'DIP': (0, 80)})
     if name == 'joint_ring_abad':
-        ranges['abad'] = (-20, 10)
+        ranges['abad'] = (-16, 10)
     limit = j.find('limit').attrib
     assert np.allclose([float(limit['lower']), float(limit['upper'])],
                        np.radians(ranges[kind]), atol=1e-11, rtol=0)

@@ -6,3 +6,22 @@ __pycache__/
 .DS_Store
 Thumbs.db
 Desktop.ini
+
+# AI coding-agent files (local settings, memory, instructions)
+.claude/
+CLAUDE.md
+CLAUDE.local.md
+AGENTS.md
+.cursor/
+.cursorrules
+.cursorignore
+.codex/
+.gemini/
+GEMINI.md
+.aider*
+.continue/
+.windsurf/
+.windsurfrules
+.clinerules
+.roo/
+.github/copilot-instructions.md

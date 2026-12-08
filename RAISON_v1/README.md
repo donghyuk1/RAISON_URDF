@@ -133,18 +133,21 @@ and matching CSV rows; this table uses degrees. All velocity limits are
 
 | Joint group | Lower (deg) | Upper (deg) | Effort (Nm) |
 | --- | ---: | ---: | ---: |
-| Index ab/ad | -20 | 20 | 2 |
-| Ring ab/ad | -20 | 10 | 2 |
+| Index ab/ad | -16 | 20 | 2 |
+| Ring ab/ad | -16 | 10 | 2 |
 | Index/middle/ring MCP | -10 | 90 | 2 |
 | Index/middle/ring PIP | 0 | 110 | 1 |
 | Index/middle/ring DIP | 0 | 80 | 0.5 |
-| Thumb CMC | -10 | 90 | 2 |
-| Thumb MCP | -20 | 60 | 2 |
-| Thumb IP | -20 | 90 | 2 |
+| Thumb CMC | -10 | 120 | 2 |
+| Thumb MCP | -100 | 90 | 2 |
+| Thumb IP | -130 | 100 | 2 |
 
 Relative to the initial export, index ab/ad and index/ring MCP/PIP/DIP signs
 have been reversed. Existing command/encoder sign mappings must follow this
 convention. Zero poses and joint attachment frames are unchanged.
+For both ab/ad joints, positive is outward (away from the middle finger) and
+the inward limit is -16 deg. Thumb limits are -10..120 deg (CMC),
+-100..90 deg (MCP) and -130..100 deg (IP); thumb axes are unchanged.
 
 Run `python tools/validate_joints.py` to check bounds, effort, velocity
 limits, CSV consistency, and zero-pose fingertip motion signs. Positive flexion
